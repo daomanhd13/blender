@@ -56,18 +56,25 @@ bool GPU_is_safe_texture_size(int width, int height);
 bool GPU_use_subprocess_compilation();
 int GPU_max_parallel_compilations();
 
-bool GPU_stencil_clasify_buffer_workaround();
+bool GPU_stencil_classify_buffer_workaround();
 bool GPU_depth_blitting_workaround();
 /** True once the driver has refused a subdivision evaluation compute pipeline. */
 bool GPU_subdivision_evaluation_broken();
 void GPU_subdivision_evaluation_set_broken();
+/** True once the driver has refused one of the EEVEE shadow compute pipelines. */
+bool GPU_eevee_shadows_broken();
+void GPU_eevee_shadows_set_broken();
 bool GPU_use_main_context_workaround();
 bool GPU_use_hq_normals_workaround();
+/** When true, the front-buffer cannot be read from (unsupported configuration). */
+bool GPU_frontbuffer_read_workaround();
 
 bool GPU_geometry_shader_support();
 bool GPU_hdr_support();
 bool GPU_multi_viewport_support();
 bool GPU_stencil_export_support();
+/** Whether #GPU_BLEND_CUSTOM (dual-source blending) can be used. */
+bool GPU_dual_source_blend_support();
 bool GPU_ray_query_support();
 bool GPU_vertex_pipeline_stores_and_atomics_support();
 
