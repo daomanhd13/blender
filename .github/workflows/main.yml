@@ -103,7 +103,22 @@ jobs:
             "https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/v$VER.tar.gz"
           tar -xzf /tmp/vh.tar.gz -C /tmp
           cp -R "/tmp/Vulkan-Headers-$VER/include" "$BUILD_BASE/lib/vulkan_headers/include"
+      - name: Install Ninja
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build
 
+      - name: Install Android NDK
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --install "ndk;27.3.13750724"
+
+          NDK="$ANDROID_HOME/ndk/27.3.13750724"
+          test -f "$NDK/build/cmake/android.toolchain.cmake"
+          echo "ANDROID_NDK_ROOT=$NDK" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$NDK" >> "$GITHUB_ENV"
+          ninja --version
       # build.py also builds the static denoiser that the full config needs.
       - name: Build APK
         run: build_files/android/build.py "$CONFIG"
